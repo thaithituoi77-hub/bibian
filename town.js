@@ -5,7 +5,7 @@ export default `
 이름 = 비비빅마을
 인사말 = 비비빅마을에 오신 걸 환영합니다!
 # 방송국 주소를 적으면 오른쪽 위에 "방송국 가기" 버튼이 생깁니다
-방송국 = https://www.sooplive.com/station/8bibian8
+방송국 =https://www.sooplive.com/station/8bibian8
 # 처음 서 있을 칸 (가로 세로)
 시작 = 10 11
 
