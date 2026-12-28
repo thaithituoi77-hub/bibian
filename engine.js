@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import TOWN from './town.js';
 import { parseTown } from './parser.js';
 import { statue } from './statue.js';
+import { vivian } from './vivian.js';
 
 const $ = id => document.getElementById(id);
 const TS = 5; // 땅 한 칸 = 5m
@@ -30,7 +31,7 @@ const THINGS = {
   눈사람: { m: ['kenney-holiday/snowman'], s: 2, r: 0.9 },
   트리: { m: ['kenney-holiday/tree-decorated'], s: 3, r: 1.2 },
   선물: { m: ['kenney-holiday/present-a-cube'], s: 2, r: 0.5 },
-  꽃밭: {}, 분수: {}, 동상: {}, // 아래에서 따로 만든다
+  꽃밭: {}, 분수: {}, 동상: {}, 비비안: {}, // 아래에서 따로 만든다
 };
 const list = (s, f) => [...s].map(f);
 const POOL = {
@@ -125,7 +126,7 @@ for (const t of town.things) {
   const pos = new THREE.Vector3((t.x - 1) * TS, 0, (t.y - 1) * TS), f = cellRng(Math.round(t.x * 10), Math.round(t.y * 10), 7);
   if (t.name === '꽃밭') flowerBed(pos.x, pos.z, Math.min(200, 32 * t.size * t.size), 1.4 * t.size, f);
   else if (t.name === '분수') { put('kenney/pavement-fountain', pos, 0, 2 * TS * t.size, { sy: 0.6, ground: true, own: cover({ r: 3 * t.size }) }); rounds.push({ x: pos.x, z: pos.z, r: 3.6 * t.size }); }
-  else if (t.name === '동상' || t.text) signs.push({ ...t, pos });
+  else if (t.name === '동상' || t.name === '비비안' || t.text) signs.push({ ...t, pos });
   else {
     const T = THINGS[t.name], s = T.s * t.size, own = T.r ? cover({ r: Math.max(0.6, T.r) * t.size }) : null;
     for (const m of T.m) put(m, pos, t.k, s, { lift: true, center: T.center, sx: T.sx, sy: T.sy, own });
@@ -263,7 +264,10 @@ function board(text, w, h, bg, fg) { // 글자판: 길면 글자를 줄여서 �
 for (const t of signs) {
   const g = new THREE.Group(); g.position.copy(t.pos);
   const b = buildings.get(cellOf(t.pos.x) + ',' + cellOf(t.pos.z));
-  if (t.name === '동상') {
+  if (t.name === '비비안') {
+    g.add(vivian()); g.scale.setScalar(t.size); g.rotation.y = t.k * Math.PI / 2;
+    const e = 2.1 * t.size; solids.push({ x0: t.pos.x - e, x1: t.pos.x + e, z0: t.pos.z - e, z1: t.pos.z + e, h: 7.5 * t.size });
+  } else if (t.name === '동상') {
     g.add(statue(board('비비빅', 2, 0.78, '#4a3524', '#d9ab6c'))); g.scale.setScalar(t.size); g.rotation.y = t.k * Math.PI / 2;
     const e = 2.1 * t.size; solids.push({ x0: t.pos.x - e, x1: t.pos.x + e, z0: t.pos.z - e, z1: t.pos.z + e, h: 7.5 * t.size });
   } else if (t.name === '간판' && b) {
