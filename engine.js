@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import TOWN from './town.js';
 import { parseTown } from './parser.js';
-import { statue } from './statue.js';
+import { statue } from './bibibig.js';
 import { vivian } from './vivian.js';
 
 const $ = id => document.getElementById(id);
