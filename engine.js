@@ -7,8 +7,6 @@ import { parseTown } from './parser.js';
 import { statue } from './bibibig.js';
 import { vivian } from './vivian.js';
 
-;
-}
 // ── 물건 목록: 새 모델을 추가하려면 glb 를 models 에 넣고 여기에 한 줄 ──
 // m 모델들, s 배율, r 부딪히는 반지름(0 = 지나감)
 const NAT = x => 'kenney-nat/' + x;
