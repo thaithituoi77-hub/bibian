@@ -7,34 +7,7 @@ import { parseTown } from './parser.js';
 import { statue } from './bibibig.js';
 import { vivian } from './vivian.js';
 
-const $ = id => document.getElementById(id);
-const TS = 5; // 땅 한 칸 = 5m
-const UP = new THREE.Vector3(0, 1, 0);
-// ── 낮과 밤 ──
-{
-  const hemi = scene.children.find(o => o.isHemisphereLight);
-  const night = new THREE.Group(); night.visible = false; scene.add(night);
-  for (const t of town.things) {
-    if (!['가로등', '동상', '비비안', '모닥불'].includes(t.name)) continue;
-    const l = new THREE.PointLight('#ffc978', 25, 16, 1.5);
-    l.position.set((t.x - 1) * TS, 4, (t.y - 1) * TS + (t.name === '가로등' ? 0 : 3));
-    night.add(l);
-  }
-  const btn = document.createElement('button'); btn.className = 'btn';
-  document.querySelector('.top').insertBefore(btn, document.getElementById('cellBtn'));
-  const apply = on => {
-    night.visible = on;
-    const sky = on ? '#141c3a' : '#cfe6ff';
-    scene.background.set(sky); scene.fog.color.set(sky);
-    hemi.color.set(on ? '#8fa4e0' : '#ffffff'); hemi.intensity = on ? 0.7 : 1.7;
-    sun.color.set(on ? '#a9bfff' : '#fff1dc'); sun.intensity = on ? 0.45 : 1.9;
-    btn.textContent = on ? '☀️ 낮으로' : '🌙 밤으로';
-  };
-  const byClock = () => { const h = new Date().getHours(); return h >= 19 || h < 6; };
-  let clock = byClock(), isNight = clock;
-  apply(isNight);
-  setInterval(() => { const now = byClock(); if (now !== clock) apply(isNight = clock = now); }, 10000);
-  btn.onclick = () => { apply(isNight = !isNight); btn.blur(); };
+;
 }
 // ── 물건 목록: 새 모델을 추가하려면 glb 를 models 에 넣고 여기에 한 줄 ──
 // m 모델들, s 배율, r 부딪히는 반지름(0 = 지나감)
